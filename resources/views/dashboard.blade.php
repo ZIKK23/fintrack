@@ -175,7 +175,7 @@
     <div class="col-lg-8">
         <div class="card text-center">
             <div class="card-body p-5">
-                <i class="fas fa-coins fa-4x text-primary mb-4"></i>
+                <img src="{{ asset('logo.png') }}" alt="Fintrack Logo" style="width: 90px; height: 90px; object-fit: contain; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); padding: 15px; margin-bottom: 1.5rem;" class="mb-4">
                 <h2 class="mb-3">Selamat Datang di Fintrack</h2>
                 <p class="lead mb-4">
                     Sistem Pengelolaan Keuangan Fintrack

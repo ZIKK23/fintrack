@@ -5,7 +5,7 @@
 @section('content')
 <div class="auth-card">
     <div class="auth-header">
-        <i class="fas fa-coins"></i>
+        <img src="{{ asset('logo.png') }}" alt="Fintrack Logo">
         <h1>Fintrack</h1>
         <p>Sistem Pengelolaan Keuangan</p>
     </div>

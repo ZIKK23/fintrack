@@ -101,9 +101,6 @@ Route::middleware(['auth'])->group(function () {
             Route::get('{id}/edit', [App\Http\Controllers\KategoriController::class, 'edit'])->name('kategori.edit');
             Route::put('{id}', [App\Http\Controllers\KategoriController::class, 'update'])->name('kategori.update');
             Route::delete('{id}', [App\Http\Controllers\KategoriController::class, 'destroy'])->name('kategori.destroy');
-            
-            // KBBI API endpoint for AJAX
-            Route::get('api/kbbi', [App\Http\Controllers\KategoriController::class, 'searchKBBI'])->name('kategori.api.kbbi');
         });
         
         // Transaksi Management - Write Operations

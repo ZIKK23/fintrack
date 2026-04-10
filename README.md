@@ -5,11 +5,11 @@ Aplikasi web untuk mengelola keuangan organisasi dengan fitur lengkap termasuk m
 ## 📋 Fitur Utama
 
 -   **Manajemen Transaksi** - Catat pemasukan dan pengeluaran
--   **Manajemen Kategori** - Kelola kategori dengan integrasi KBBI API
+-   **Manajemen Kategori** - Kelola kategori pemasukan dan pengeluaran
 -   **Manajemen Saldo** - Tracking saldo otomatis dengan Chart.js
 -   **Laporan** - Generate dan export laporan ke PDF (DomPDF)
 -   **Multi-User Role** - Admin, Bendahara, Viewer
--   **API Integration** - KBBI, Exchange Rate, Wilayah Indonesia
+-   **API Integration** - Exchange Rate, Wilayah Indonesia
 
 ## 🔧 Requirements
 
@@ -107,15 +107,14 @@ kelola-keuangan/
 └── public/                  # Public assets
 ```
 
-## 🌐 API Integration (5 API)
+## 🌐 API Integration (4 API)
 
 | No  | API                   | Kegunaan                              |
 | --- | --------------------- | ------------------------------------- |
-| 1   | KBBI API              | Saran kata untuk nama kategori        |
-| 2   | Exchange Rate API     | Kurs mata uang USD ke IDR             |
-| 3   | Wilayah Indonesia API | Dropdown provinsi/kabupaten/kecamatan |
-| 4   | Chart.js API          | Visualisasi grafik saldo              |
-| 5   | World Time API        | Timestamp akurat untuk laporan        |
+| 1   | Exchange Rate API     | Kurs mata uang USD ke IDR             |
+| 2   | Wilayah Indonesia API | Dropdown provinsi/kabupaten/kecamatan |
+| 3   | Chart.js API          | Visualisasi grafik saldo              |
+| 4   | World Time API        | Timestamp akurat untuk laporan        |
 
 ## 🛠 Tech Stack
 

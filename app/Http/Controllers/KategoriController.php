@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 use App\Models\Category;
 use App\Models\Transaction;
 
@@ -137,85 +136,5 @@ class KategoriController extends Controller
 
         return redirect()->route('kategori.index')
             ->with('success', "Kategori '{$namaKategori}' berhasil dihapus!");
-    }
-
-    /**
-     * Search KBBI API for word definitions
-     * 
-     * API Endpoint: https://x-labs.my.id/api/kbbi/search/{keyword}
-     * Returns: JSON with word definitions for autocomplete suggestions
-     */
-    public function searchKBBI(Request $request)
-    {
-        $keyword = $request->get('q');
-        
-        if (!$keyword || strlen($keyword) < 3) {
-            return response()->json([
-                'status' => 400,
-                'message' => 'Keyword minimal 3 karakter',
-                'data' => []
-            ]);
-        }
-
-        try {
-            $response = Http::timeout(60)
-                ->withoutVerifying()
-                ->get("https://x-labs.my.id/api/kbbi/search/{$keyword}");
-            
-            if ($response->successful()) {
-                $result = $response->json();
-                
-                // Response structure: {"success":true, "status":200, "message":"...", "data":[{word, type, lem, arti:[{deskripsi, kelas}]}]}
-                if (isset($result['success']) && $result['success'] === true && isset($result['data'])) {
-                    $suggestions = [];
-                    
-                    foreach ($result['data'] as $item) {
-                        if (isset($item['arti']) && is_array($item['arti']) && count($item['arti']) > 0) {
-                            // Ambil deskripsi dari arti
-                            $artiTexts = [];
-                            foreach (array_slice($item['arti'], 0, 2) as $artiItem) {
-                                if (isset($artiItem['deskripsi'])) {
-                                    $artiTexts[] = $artiItem['deskripsi'];
-                                }
-                            }
-                            
-                            if (count($artiTexts) > 0) {
-                                $suggestions[] = [
-                                    'kata' => $item['word'] ?? $keyword,
-                                    'arti' => implode('; ', $artiTexts)
-                                ];
-                            }
-                        }
-                    }
-                    
-                    if (count($suggestions) > 0) {
-                        return response()->json([
-                            'status' => 200,
-                            'message' => 'Berhasil',
-                            'data' => $suggestions
-                        ]);
-                    }
-                }
-                
-                return response()->json([
-                    'status' => 404,
-                    'message' => 'Kata tidak ditemukan di KBBI',
-                    'data' => []
-                ]);
-            }
-            
-            return response()->json([
-                'status' => 500,
-                'message' => 'Gagal mengambil data dari KBBI: ' . $response->status(),
-                'data' => []
-            ], 500);
-            
-        } catch (\Exception $e) {
-            return response()->json([
-                'status' => 500,
-                'message' => 'Error: ' . $e->getMessage(),
-                'data' => []
-            ], 500);
-        }
     }
 }

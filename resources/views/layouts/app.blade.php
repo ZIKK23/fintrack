@@ -28,8 +28,8 @@
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <div class="brand">
-            <i class="fas fa-coins brand-icon"></i>
-            <span class="brand-text">Fintrack</span>
+            <img src="{{ asset('logo.png') }}" alt="Fintrack Logo" class="brand-icon" style="width: 32px; height: 32px; object-fit: contain; display: inline-block; vertical-align: middle; border-radius: 50%; background-color: white; padding: 2px;">
+            <span class="brand-text ms-2" style="vertical-align: middle;">Fintrack</span>
         </div>
         
         <nav class="sidebar-nav">

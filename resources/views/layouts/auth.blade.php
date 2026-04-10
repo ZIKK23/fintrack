@@ -50,10 +50,16 @@
             text-align: center;
         }
         
-        .auth-header i {
+        .auth-header i, .auth-header img {
             font-size: 3rem;
-            margin-bottom: 1rem;
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 1rem;
             display: block;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: white;
+            padding: 8px;
         }
         
         .auth-header h1 {
